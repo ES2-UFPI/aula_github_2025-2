@@ -6,6 +6,8 @@ import java.util.Scanner;
 public class Menu {
 	private String title;
 	private List<String> options;
+	private List<String> extrato;
+	private double saldo;
 
 	public Menu(List<String> options) {
 		this.title = "Menu";
@@ -43,4 +45,17 @@ public class Menu {
 		}
 		return op;
 	}
+
+	public void mostrarExtrato() {
+        System.out.println("\n===== EXTRATO BANCÁRIO =====");
+        if (extrato.isEmpty()) {
+            System.out.println("Nenhuma movimentação realizada.");
+        } else {
+            for (String operacao : extrato) {
+                System.out.println(operacao);
+            }
+        }
+        System.out.println("Saldo atual: " + saldo);
+        System.out.println("=============================\n");
+    }
 }
