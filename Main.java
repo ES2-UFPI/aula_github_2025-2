@@ -21,7 +21,7 @@ public class Main {
                     System.out.println("Cliente selecionado");
                     break;
                 case 3:
-                    System.out.println("Operacoes selecionado");
+                    menuOperacoes();
                     break;
             }
         } while (op != 4);
@@ -56,5 +56,62 @@ public class Main {
             System.out.println("Conta: " + conta.getNumero() + " | Saldo: " + conta.getSaldo());
         }
         System.out.println("-----------------------\n");
+    }
+
+    public static void menuOperacoes() {
+        Menu menuOperacoes = new Menu("Menu Operações", Arrays.asList("Depositar", "Extrato", "Voltar"));
+        int op;
+        do {
+            op = menuOperacoes.getSelection();
+            switch (op) {
+                case 1:
+                    depositar();
+                    break;
+                case 2:
+                    extrato();
+                    break;
+            }
+        } while (op != 3);
+    }
+
+    public static void depositar() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Digite o número da conta: ");
+        int numero = scanner.nextInt();
+        Conta conta = findContaByNumero(numero);
+        if (conta != null) {
+            System.out.print("Digite o valor a ser depositado: ");
+            double valor = scanner.nextDouble();
+            conta.depositar(valor);
+            System.out.println("Depósito realizado com sucesso!");
+        } else {
+            System.out.println("Conta não encontrada!");
+        }
+    }
+
+    public static void extrato() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Digite o número da conta: ");
+        int numero = scanner.nextInt();
+        Conta conta = findContaByNumero(numero);
+        if (conta != null) {
+            System.out.println("\n--- Extrato da Conta " + conta.getNumero() + " ---");
+            for (Operacao operacao : conta.getOperacoes()) {
+                System.out.println(operacao);
+            }
+            System.out.println("Saldo atual: " + conta.getSaldo());
+            System.out.println("--------------------------\n");
+        } else {
+            System.out.println("Conta não encontrada!");
+        }
+    }
+
+    private static Conta findContaByNumero(int numero) {
+        for (Conta conta : contas) {
+            if (conta.getNumero() == numero) {
+                return conta;
+            }
+        }
+        return null;
     }
 }
