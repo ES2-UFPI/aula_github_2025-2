@@ -27,4 +27,8 @@ public class Operacao {
     public String toString() {
         return "Operacao [data=" + data + ", tipo=" + tipo + ", valor=" + valor + "]";
     }
+
+    public double consultarSaldo() {
+        return valor;
+    }
 }
