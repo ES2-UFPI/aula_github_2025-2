@@ -59,7 +59,7 @@ public class Main {
     }
 
     public static void menuOperacoes() {
-        Menu menuOperacoes = new Menu("Menu Operações", Arrays.asList("Depositar", "Sacar", "Extrato", "Consultar Saldo", "Voltar"));
+        Menu menuOperacoes = new Menu("Menu Operações", Arrays.asList("Depositar", "Sacar", "Extrato", "Voltar"));
         int op;
         do {
             op = menuOperacoes.getSelection();
