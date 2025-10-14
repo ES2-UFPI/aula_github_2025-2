@@ -33,6 +33,9 @@ public class Operacao {
         return "Operacao [data=" + data + ", tipo=" + tipo + ", valor=" + valor + "]";
     }
 
+    public double consultarSaldo() {
+        return valor;
+    }
     public void solicitarCartao() {
         Scanner sc = new Scanner(System.in);
         System.out.println("\n===== SOLICITAÇÃO DE CARTÃO =====");
