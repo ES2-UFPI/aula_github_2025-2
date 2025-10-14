@@ -7,7 +7,7 @@ public class Main {
 
     private static List<Conta> contas = new ArrayList<>();
     private static int numeroConta = 1;
-    private static final Scanner scanner = new Scanner(System.in);
+    private static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
         Menu mainMenu = new Menu("Menu Principal", Arrays.asList("Conta", "Cliente", "Operacoes", "Sair"));
@@ -60,16 +60,7 @@ public class Main {
     }
 
     public static void menuOperacoes() {
-        Menu menuOperacoes = new Menu("Menu Operações", Arrays.asList(
-                "Depositar",
-                "Sacar",
-                "Guardar Dinheiro",
-                "Resgatar Disponíveis",
-                "Separar Dinheiro",
-                "Liberar Saldo Separado",
-                "Extrato",
-                "Voltar"
-        ));
+        Menu menuOperacoes = new Menu("Menu Operações", Arrays.asList("Depositar", "Sacar", "Guardar Dinheiro", "Resgatar valor Guardado", "Extrato", "Consultar Saldo", "Voltar"));
         int op;
         do {
             op = menuOperacoes.getSelection();
@@ -80,20 +71,25 @@ public class Main {
                 case 2:
                     sacar();
                     break;
-
-                case 7:
-                    extrato();
+                case 3:
+                    guardar();
                     break;
                 case 4:
+                    resgatar();
+                    break;
+                case 5:
+                    extrato();
+                    break;
+                case 6:
                     ConsultarSaldo();
                     break;
             }
-        } while (op != 5);
+        } while (op != 7);
     }
 
     public static void sacar() {
-    System.out.print("Digite o número da conta: ");
-    int numero = scanner.nextInt();
+        System.out.print("Digite o número da conta: ");
+        int numero = scanner.nextInt();
         Conta conta = findContaByNumero(numero);
         if (conta != null) {
             System.out.print("Digite o valor a ser sacado: ");
@@ -110,8 +106,8 @@ public class Main {
     }
 
     public static void depositar() {
-    System.out.print("Digite o número da conta: ");
-    int numero = scanner.nextInt();
+        System.out.print("Digite o número da conta: ");
+        int numero = scanner.nextInt();
         Conta conta = findContaByNumero(numero);
         if (conta != null) {
             System.out.print("Digite o valor a ser depositado: ");
@@ -124,8 +120,8 @@ public class Main {
     }
 
     public static void extrato() {
-    System.out.print("Digite o número da conta: ");
-    int numero = scanner.nextInt();
+        System.out.print("Digite o número da conta: ");
+        int numero = scanner.nextInt();
         Conta conta = findContaByNumero(numero);
         if (conta != null) {
             System.out.println("\n--- Extrato da Conta " + conta.getNumero() + " ---");
@@ -133,7 +129,6 @@ public class Main {
                 System.out.println(operacao);
             }
             System.out.println("Saldo atual: " + conta.getSaldo());
-                System.out.println("Saldo separado: " + conta.getSaldoSeparado());
             System.out.println("--------------------------\n");
         } else {
             System.out.println("Conta não encontrada!");
@@ -141,12 +136,49 @@ public class Main {
     }
 
     public static void ConsultarSaldo() {
-        Scanner scanner = new Scanner(System.in);
         System.out.print("Digite o número da conta: ");
         int numero = scanner.nextInt();
         Conta conta = findContaByNumero(numero);
         if (conta != null) {
             System.out.println("Saldo atual da conta " + conta.getNumero() + ": " + conta.getSaldo());
+            System.out.println("Saldo separado: " + conta.getSaldoSeparado());
+            System.out.println("Saldo total (saldo + saldo separado): " + (conta.getSaldo() + conta.getSaldoSeparado()));
+        } else {
+            System.out.println("Conta não encontrada!");
+        }
+    }
+
+    public static void guardar() {
+        System.out.print("Digite o número da conta: ");
+        int numero = scanner.nextInt();
+        Conta conta = findContaByNumero(numero);
+        if (conta != null) {
+            System.out.print("Digite o valor a separar (guardar): ");
+            double valor = scanner.nextDouble();
+            boolean sucesso = conta.separarSaldo(valor);
+            if (sucesso) {
+                System.out.println("Valor separado com sucesso!");
+            } else {
+                System.out.println("Não foi possível separar o valor. Verifique o saldo/valor.");
+            }
+        } else {
+            System.out.println("Conta não encontrada!");
+        }
+    }
+
+    public static void resgatar() {
+        System.out.print("Digite o número da conta: ");
+        int numero = scanner.nextInt();
+        Conta conta = findContaByNumero(numero);
+        if (conta != null) {
+            System.out.print("Digite o valor a resgatar: ");
+            double valor = scanner.nextDouble();
+            boolean sucesso = conta.resgatarSaldo(valor);
+            if (sucesso) {
+                System.out.println("Valor resgatado com sucesso!");
+            } else {
+                System.out.println("Não foi possível resgatar o valor. Verifique o saldo separado/valor.");
+            }
         } else {
             System.out.println("Conta não encontrada!");
         }
