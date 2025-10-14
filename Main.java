@@ -73,8 +73,11 @@ public class Main {
                 case 3:
                     extrato();
                     break;
+                case 4:
+                    ConsultarSaldo();
+                    break;
             }
-        } while (op != 4);
+        } while (op != 5);
     }
 
     public static void sacar() {
@@ -123,6 +126,18 @@ public class Main {
             }
             System.out.println("Saldo atual: " + conta.getSaldo());
             System.out.println("--------------------------\n");
+        } else {
+            System.out.println("Conta não encontrada!");
+        }
+    }
+
+    public static void ConsultarSaldo() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Digite o número da conta: ");
+        int numero = scanner.nextInt();
+        Conta conta = findContaByNumero(numero);
+        if (conta != null) {
+            System.out.println("Saldo atual da conta " + conta.getNumero() + ": " + conta.getSaldo());
         } else {
             System.out.println("Conta não encontrada!");
         }
