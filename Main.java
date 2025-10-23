@@ -60,7 +60,7 @@ public class Main {
     }
 
     public static void menuOperacoes() {
-        Menu menuOperacoes = new Menu("Menu Operações", Arrays.asList("Depositar", "Sacar", "Guardar Dinheiro", "Resgatar valor Guardado", "Extrato", "Consultar Saldo", "Voltar"));
+        Menu menuOperacoes = new Menu("Menu Operações", Arrays.asList("Depositar", "Sacar", "Guardar Dinheiro", "Resgatar valor Guardado", "Extrato", "Consultar Saldo", "Realizar Transferência", "Voltar"));
         int op;
         do {
             op = menuOperacoes.getSelection();
@@ -83,8 +83,11 @@ public class Main {
                 case 6:
                     ConsultarSaldo();
                     break;
+                case 7:
+                    realizarTransferencia();
+                    break;
             }
-        } while (op != 7);
+        } while (op != 8);
     }
 
     public static void sacar() {
@@ -191,5 +194,70 @@ public class Main {
             }
         }
         return null;
+    }
+
+    public static void realizarTransferencia(){
+        if(contas.size() > 1) {
+            boolean encontrou = false;
+            Conta origem = null;
+            Conta destino = null;
+            Double valor;
+            while (!encontrou) {
+                System.out.print("Digite o número da conta de origem: ");
+                int norigem = scanner.nextInt();
+
+                for (Conta conta : contas) {
+                    if (conta.getNumero() == norigem) {
+                        origem = conta;
+                        encontrou = true;
+                        break;
+                    }
+                }
+
+                if (!encontrou) {
+                    System.out.print("Número da conta inexistente.");
+                }
+            }
+
+            encontrou = false;
+
+            while (!encontrou) {
+                System.out.print("Digite o número da conta de destino: ");
+                int ndestino = scanner.nextInt();
+
+                for (Conta conta : contas) {
+                    if (conta.getNumero() == ndestino) {
+                        destino = conta;
+                        encontrou = true;
+                        break;
+                    }
+                }
+
+                if (!encontrou) {
+                    System.out.print("Número da conta inexistente.");
+                }
+            }
+
+            encontrou = false;
+
+            while (!encontrou) {
+                System.out.print("Digite o valor de transferência: ");
+                valor = scanner.nextDouble();
+
+                if (origem.getSaldo() >= valor) {
+                    origem.sacar(valor);
+                    destino.depositar(valor);
+                    encontrou = true;
+
+                    System.out.println("Transferencia no valor de " + valor + " realizada com sucesso da conta " + origem.getNumero() + " para a conta " + destino.getNumero());
+
+                } else {
+                    System.out.println("Saldo da conta de origem insuficiente!");
+
+                }
+            }
+        }else{
+            System.out.println("Número insuficiente de contas para a transferencia! Crie mais contas.");
+        }
     }
 }
