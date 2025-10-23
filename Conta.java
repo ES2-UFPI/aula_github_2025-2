@@ -1,0 +1,78 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Date;
+import java.util.Iterator;
+
+public class Conta {
+    private int numero;
+    private double saldo;
+    private List<Operacao> operacoes;
+    private double saldoSeparado;
+
+    public Conta(int numero) {
+        this.numero = numero;
+        this.saldo = 0.0;
+        this.operacoes = new ArrayList<>();
+        this.saldoSeparado = 0.0;
+    }
+
+    public int getNumero() {
+        return numero;
+    }
+
+    public double getSaldo() {
+        return saldo;
+    }
+
+    public List<Operacao> getOperacoes() {
+        return operacoes;
+    }
+
+    public double getSaldoSeparado() {
+        return saldoSeparado;
+    }
+
+    public void depositar(double valor) {
+        if (valor > 0) {
+            saldo += valor;
+            operacoes.add(new Operacao("deposito", valor));
+        }
+    }
+
+    public boolean sacar(double valor) {
+        if (valor > 0 && valor <= saldo) {
+            saldo -= valor;
+            operacoes.add(new Operacao("saque", -valor));
+            return true;
+        }
+        return false;
+    }
+
+    public boolean separarSaldo(double valor) {
+        if (valor > 0 && valor <= saldo) {
+            saldo -= valor;
+            saldoSeparado += valor;
+            // registra como saída do saldo principal
+            operacoes.add(new Operacao("guardar", -valor));
+            return true;
+        }
+        return false;
+    }
+
+    public boolean resgatarSaldo(double valor) {
+        if (valor > 0 && valor <= saldoSeparado) {
+            saldoSeparado -= valor;
+            saldo += valor;
+            // registra como entrada no saldo principal
+            operacoes.add(new Operacao("resgatar", valor));
+            return true;
+        }
+        return false;
+    }
+
+}
+    
+
+
+
+    
